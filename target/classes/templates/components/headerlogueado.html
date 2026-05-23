@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrivePro Header</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-100">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md">
+    
+    <div class="container mx-auto flex h-16 items-center justify-between px-6">
+
+      <!-- LOGO -->
+      <a href="index.html" class="flex items-center gap-3">
+
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 shadow-lg">
+          <i data-lucide="car" class="h-5 w-5 text-white"></i>
+        </div>
+
+        <span class="text-3xl font-bold tracking-tight text-gray-900">
+          Drive<span class="text-blue-700">Pro</span>
+        </span>
+      </a>
+
+      <!-- MENU -->
+      <nav class="hidden md:flex items-center gap-10">
+
+        <a href="index.html"
+           class="text-lg font-semibold text-gray-600 transition hover:text-blue-700">
+          Inicio
+        </a>
+
+        <a href="#nosotros"
+           class="text-lg font-semibold text-gray-600 transition hover:text-blue-700">
+          Nosotros
+        </a>
+
+        <a href="#servicios"
+           class="text-lg font-semibold text-gray-600 transition hover:text-blue-700">
+          Servicios
+        </a>
+
+      </nav>
+
+      <!-- RIGHT -->
+      <div class="flex items-center gap-3">
+
+        <!-- MI PANEL -->
+        <button
+          onclick="window.location.href='dashboard.html'"
+          class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-gray-800 transition hover:bg-yellow-400">
+
+          <i data-lucide="layout-grid" class="h-4 w-4"></i>
+
+          Mi panel
+
+        </button>
+
+        <!-- SALIR -->
+        <button
+          onclick="window.location.href='login.html'"
+          class="flex items-center gap-2 rounded-xl border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-yellow-400">
+
+          <i data-lucide="log-out" class="h-4 w-4"></i>
+
+          Salir
+
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ICONOS -->
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>

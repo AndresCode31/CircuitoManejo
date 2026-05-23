@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle del Paquete - DrivePro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50">
+
+  <div id="header"></div>
+
+  <main class="container mx-auto px-4 py-10">
+    <div class="grid gap-8 lg:grid-cols-[1.5fr_0.9fr]">
+
+      <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
+
+          <div class="lg:w-1/2">
+            <div class="overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-100">
+              <img th:if="${paquete.img != null}" th:src="'data:image/jpeg;base64,' + ${paquete.img}"
+                alt="Imagen del Paquete" class="h-80 w-full object-cover" />
+              <div th:if="${paquete.img == null}" class="flex h-80 items-center justify-center text-slate-400">
+                Sin imagen disponible
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:w-1/2">
+            <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+              <i data-lucide="package" class="h-4 w-4"></i>
+              <span th:text="${paquete.tipoPaquete}">Tipo de paquete</span>
+            </p>
+            <h1 class="text-4xl font-bold text-slate-900" th:text="${paquete.nombre}">Nombre del paquete</h1>
+            <p class="mt-4 text-lg leading-8 text-slate-600" th:text="${paquete.descripcion}">Descripción del paquete...</p>
+
+            <div class="mt-8 grid gap-3 text-sm text-slate-700">
+              <div class="flex items-center gap-3">
+                <i data-lucide="clock" class="h-4 w-4 text-blue-600"></i>
+                <span>Duración módulos: <strong th:text="${paquete.duracionHorasModulos} + ' horas'">0 horas</strong></span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="flag" class="h-4 w-4 text-blue-600"></i>
+                <span>Horas prácticas adicionales: <strong th:text="${paquete.horasPracticasAdicionales} + ' horas'">0 horas</strong></span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="sunrise" class="h-4 w-4 text-blue-600"></i>
+                <span>Turno: <strong th:text="${paquete.tipoTurno}">--</strong></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="space-y-6 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Confirmar paquete</p>
+            <h2 class="text-2xl font-semibold text-slate-900">Selecciona y paga</h2>
+          </div>
+          <p class="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700" th:text="'S/ ' + ${paquete.precio}">S/ 0.00</p>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+          <div class="flex items-center gap-3 text-slate-700">
+            <i data-lucide="shield-check" class="h-5 w-5 text-blue-600"></i>
+            <span>Pago seguro y rápido</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">El sistema generará tu comprobante y podrás descargarlo después de completar la compra.</p>
+        </div>
+
+        <div class="grid gap-4">
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Resumen</p>
+            <div class="mt-4 space-y-3 text-sm text-slate-700">
+              <div class="flex justify-between">
+                <span>Paquete</span>
+                <span th:text="${paquete.nombre}">Nombre</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Turno</span>
+                <span th:text="${paquete.tipoTurno}">Turno</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Precio</span>
+                <span class="font-semibold text-slate-900" th:text="'S/ ' + ${paquete.precio}">S/ 0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div sec:authorize="isAuthenticated()" class="space-y-4">
+            <form th:action="@{/compras/comprar}" method="post" class="space-y-4">
+              <input type="hidden" name="paqueteId" th:value="${paquete.id}" />
+              <button type="submit" class="w-full rounded-full bg-blue-700 px-5 py-4 text-base font-semibold text-white transition hover:bg-blue-800">Seleccionar paquete y pagar</button>
+            </form>
+            <p class="text-sm text-slate-500">Al hacer clic en pagar, tu compra quedará registrada y podrás revisar tu comprobante en Mis Compras.</p>
+          </div>
+
+          <div sec:authorize="!isAuthenticated()" class="rounded-3xl border border-slate-200 bg-blue-50 p-6 text-center">
+            <p class="text-sm font-semibold text-slate-900">Necesitas iniciar sesión para comprar.</p>
+            <a href="#" onclick="showLoginModal()" class="inline-flex items-center justify-center rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">Ir a login</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <!-- LOGIN REQUIRED MODAL -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50">
+    <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
+      <h3 class="text-lg font-semibold">Necesitas iniciar sesión</h3>
+      <p class="mt-2 text-sm text-gray-600">Debes iniciar sesión para comprar este paquete.</p>
+      <div class="mt-4 flex justify-end gap-3">
+        <button onclick="closeLoginModal()" class="rounded-md px-4 py-2">Cancelar</button>
+        <a id="login-redirect" href="#" class="rounded-md bg-blue-700 px-4 py-2 text-white">Ir a iniciar sesión</a>
+      </div>
+    </div>
+  </div>
+
+  <script th:inline="javascript">
+    /*<![CDATA[*/
+    var isAuthenticated = /*[[${#authorization.expression('isAuthenticated()')}]]*/ false;
+    var authName = /*[[${#authentication.name}]]*/ '';
+    /*]]>*/
+  </script>
+
+  <script>
+    function showLoginModal() {
+      document.getElementById('login-redirect').href = '/login?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+      document.getElementById('login-modal').classList.remove('hidden');
+      document.getElementById('login-modal').classList.add('flex');
+    }
+    function closeLoginModal() {
+      const m = document.getElementById('login-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+  </script>
+
+  <script>
+    async function loadComponents() {
+      const header = await fetch('/components/SiteHeader.html');
+      document.getElementById('header').innerHTML = await header.text();
+      const footer = await fetch('/components/SiteFooter.html');
+      document.getElementById('footer').innerHTML = await footer.text();
+      lucide.createIcons();
+      personalizeHeader();
+    }
+    loadComponents();
+
+    function personalizeHeader() {
+      try {
+        const nav = document.querySelector('#header nav');
+        if (!nav) return;
+        const loginLink = nav.querySelector('a[href="/login"]');
+        if (typeof isAuthenticated !== 'undefined' && isAuthenticated) {
+          const userName = (typeof authName !== 'undefined' && authName) ? authName : 'Usuario';
+          const span = document.createElement('span');
+          span.className = 'font-semibold text-gray-900';
+          span.textContent = userName;
+          loginLink.replaceWith(span);
+          const logout = document.createElement('a');
+          logout.href = '/logout';
+          logout.className = 'ml-4 text-sm font-semibold text-red-600';
+          logout.textContent = 'Salir';
+          nav.appendChild(logout);
+        }
+      } catch (e) {
+        console.error('personalizeHeader error', e);
+      }
+    }
+  </script>
+</body>
+
+</html>

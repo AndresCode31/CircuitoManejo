@@ -1,0 +1,112 @@
+<section class="space-y-6">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="text-2xl font-semibold text-gray-900">Gestión de profesores</h2>
+      <p class="mt-2 text-sm text-gray-600">Crea nuevos usuarios con rol de profesor y revisa la lista de profesores registrados.</p>
+    </div>
+    <span class="inline-flex items-center rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">Rol admin</span>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+    <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-semibold text-gray-900">Crear profesor</h3>
+      <form id="create-profesor-form" class="mt-6 space-y-4" novalidate>
+        <div id="profesor-form-message" class="text-sm text-gray-500"></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Nombre</span>
+            <input id="profesor-nombre" type="text" required class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500" placeholder="Nombre" />
+          </label>
+
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Apellido</span>
+            <input id="profesor-apellido" type="text" required class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500" placeholder="Apellido" />
+          </label>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block sm:col-span-2">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Correo electrónico</span>
+            <input id="profesor-email" type="email" required class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500" placeholder="correo@proveedor.com" />
+          </label>
+
+          <label class="block sm:col-span-2">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Contraseña</span>
+            <input id="profesor-password" type="password" minlength="8" required class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500" placeholder="Contraseña segura" />
+            <p class="mt-2 text-xs text-gray-500">Mínimo 8 caracteres.</p>
+          </label>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Teléfono</span>
+            <input id="profesor-phone" type="text" pattern="[0-9]{7,15}" required class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500" placeholder="987654321" />
+            <p class="mt-2 text-xs text-gray-500">Solo números, entre 7 y 15 dígitos.</p>
+          </label>
+
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Dirección</span>
+            <input id="profesor-address" type="text" class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500" placeholder="Dirección" />
+          </label>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Tipo de documento</span>
+            <select id="profesor-document-type" required class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500">
+              <option value="">Selecciona...</option>
+              <option value="DNI">DNI</option>
+              <option value="CE">CE</option>
+              <option value="Pasaporte">Pasaporte</option>
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Número de documento</span>
+            <input id="profesor-document-number" type="text" maxlength="8" required class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500" placeholder="12345678" />
+            <p class="mt-2 text-xs text-gray-500">DNI debe ser 8 dígitos. Otros documentos también son válidos.</p>
+          </label>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block sm:col-span-2">
+            <span class="mb-2 block text-sm font-medium text-gray-700">Fecha de nacimiento</span>
+            <input id="profesor-date-of-birth" type="date" class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500" />
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Guardar profesor</button>
+          <span id="profesor-form-message" class="mt-2 text-sm text-gray-500"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900">Profesores registrados</h3>
+          <p class="mt-2 text-sm text-gray-600">Lista de los profesores con acceso activo en el sistema.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200 text-left text-sm text-gray-700">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Nombre</th>
+              <th class="px-4 py-3 font-semibold">Correo</th>
+              <th class="px-4 py-3 font-semibold">Teléfono</th>
+              <th class="px-4 py-3 font-semibold">Documento</th>
+              <th class="px-4 py-3 font-semibold">Nacimiento</th>
+            </tr>
+          </thead>
+          <tbody id="profesores-list" class="divide-y divide-gray-100 bg-white">
+          </tbody>
+        </table>
+      </div>
+
+      <p id="profesores-empty" class="mt-4 text-sm text-gray-500 hidden">Aún no hay profesores registrados.</p>
+    </div>
+  </div>
+</section>

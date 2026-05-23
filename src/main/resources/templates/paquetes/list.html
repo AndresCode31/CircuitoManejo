@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paquetes - DrivePro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50">
+  <div id="header"></div>
+
+  <main class="container mx-auto px-4 py-10">
+    <div class="mb-10 rounded-[2rem] bg-white p-8 shadow-xl">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Nuestros planes</p>
+          <h1 class="text-4xl font-bold text-slate-900">Descubre los paquetes disponibles</h1>
+        </div>
+        <div class="rounded-full bg-blue-50 px-5 py-3 text-sm font-semibold text-blue-700">Elige el paquete ideal</div>
+      </div>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div th:each="paquete : ${paquetes}" class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="overflow-hidden rounded-[1.5rem] bg-slate-100">
+          <img th:if="${paquete.img != null}" th:src="'data:image/jpeg;base64,' + ${paquete.img}"
+            alt="Imagen del Paquete" class="h-56 w-full object-cover" />
+          <div th:if="${paquete.img == null}" class="flex h-56 items-center justify-center text-slate-400">Sin imagen</div>
+        </div>
+        <div class="mt-6">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-2xl font-semibold text-slate-900" th:text="${paquete.nombre}">Nombre del paquete</h2>
+            <span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700" th:text="'S/ ' + ${paquete.precio}">S/ 0.00</span>
+          </div>
+          <p class="mt-3 text-sm leading-6 text-slate-600" th:text="${paquete.descripcion}">Descripción breve del paquete...</p>
+          <div class="mt-5 flex flex-wrap items-center gap-3 text-sm text-slate-700">
+            <span class="rounded-2xl bg-slate-100 px-3 py-2">Turno: <strong th:text="${paquete.tipoTurno}">--</strong></span>
+            <span class="rounded-2xl bg-slate-100 px-3 py-2">Duración: <strong th:text="${paquete.duracionHorasModulos} + 'h'">0h</strong></span>
+          </div>
+          <a th:href="@{/paquetes/{id}(id=${paquete.id})}" class="mt-6 inline-flex w-full justify-center rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">Ver detalles</a>
+        </div>
+      </div>
+
+      <div th:if="${#lists.isEmpty(paquetes)}" class="col-span-full rounded-[2rem] border border-slate-200 bg-white p-8 text-center text-slate-700 shadow-lg">
+        No hay paquetes disponibles en este momento.
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    async function loadComponents() {
+      const header = await fetch('/components/SiteHeader.html');
+      document.getElementById('header').innerHTML = await header.text();
+      const footer = await fetch('/components/SiteFooter.html');
+      document.getElementById('footer').innerHTML = await footer.text();
+      lucide.createIcons();
+    }
+    loadComponents();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Mis Citas - San Gabriel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Circuito San Gabriel</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/paquetes}">Ver Paquetes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/logout}">Cerrar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Mis Citas</h2>
+            <a th:href="@{/citas/reservar}" sec:authorize="hasRole('ALUMNO')" class="btn btn-success">Nueva Cita</a>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th sec:authorize="hasRole('ALUMNO')">Profesor</th>
+                            <th sec:authorize="hasRole('PROFESOR')">Alumno</th>
+                            <th>Fecha y Hora</th>
+                            <th>Estado</th>
+                            <th>Comprobante</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="cita : ${citas}">
+                            <td sec:authorize="hasRole('ALUMNO')"
+                                th:text="${cita.profesor != null ? cita.profesor.nombre + ' ' + cita.profesor.apellido : 'N/A'}">
+                            </td>
+                            <td sec:authorize="hasRole('PROFESOR')"
+                                th:text="${cita.alumno != null ? cita.alumno.nombre + ' ' + cita.alumno.apellido : 'N/A'}">
+                            </td>
+                            <td th:text="${#temporals.format(cita.fechaHoraInicio, 'dd-MM-yyyy HH:mm')}"></td>
+                            <td>
+                                <span class="badge bg-info" th:text="${cita.estado}"></span>
+                            </td>
+                            <td>
+                                <a th:if="${cita.receiptCode != null}"
+                                    th:href="@{/citas/{id}/receipt-pdf(id=${cita.id})}"
+                                    class="btn btn-sm btn-outline-secondary">Descargar</a>
+                                <span th:if="${cita.receiptCode == null}" class="text-muted">Pendiente</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/citas/cancel/{id}(id=${cita.id})}" method="post" class="d-inline"
+                                    onsubmit="return confirm('¿Seguro de cancelar?');">
+                                    <button type="submit" class="btn btn-sm btn-danger"
+                                        th:if="${cita.estado.name() != 'CANCELADA' and cita.estado.name() != 'COMPLETADA'}">Cancelar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div th:if="${#lists.isEmpty(citas)}" class="alert alert-info">
+                    No hay citas programadas actualmente.
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Mis reservas — DrivePro</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-100 flex min-h-screen flex-col">
+
+  <!-- HEADER -->
+  <div id="headerlogueado"></div>
+
+  <!-- MAIN -->
+  <main class="container mx-auto flex-1 px-4 py-10">
+
+    <!-- GREETING -->
+    <div
+      class="mb-8 rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50 via-white to-white p-6 shadow-sm">
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+
+        <div class="flex items-center gap-4">
+
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+
+            <i data-lucide="user" class="h-6 w-6"></i>
+
+          </div>
+
+          <div>
+
+            <p class="text-sm text-gray-500">
+              Bienvenido de nuevo
+            </p>
+
+            <p class="text-xl font-bold tracking-tight text-gray-900 capitalize">
+              Ruben Perez
+            </p>
+
+          </div>
+
+        </div>
+
+    <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+
+          Estudiante
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- TITLE -->
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+
+      <div>
+
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900">
+          Mis reservas
+        </h1>
+
+        <p class="mt-2 text-gray-600">
+          Historial completo de tus clases de manejo.
+        </p>
+
+      </div>
+
+      <!-- BUTTON -->
+      <a
+        href="reservar.html"
+        class="flex items-center gap-2 rounded-xl bg-yellow-400 px-5 py-3 font-semibold text-black shadow-md transition hover:bg-yellow-500">
+
+        <i data-lucide="calendar-plus" class="h-5 w-5"></i>
+
+        Nueva reserva
+      </a>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+      <!-- CARD -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <p class="text-sm font-medium text-gray-500">
+          Total
+        </p>
+
+        <p class="mt-2 text-4xl font-bold text-gray-900">
+          12
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <p class="text-sm font-medium text-gray-500">
+          Confirmadas
+        </p>
+
+        <p class="mt-2 text-4xl font-bold text-green-600">
+          8
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <p class="text-sm font-medium text-gray-500">
+          Pendientes
+        </p>
+
+        <p class="mt-2 text-4xl font-bold text-yellow-600">
+          3
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <p class="text-sm font-medium text-gray-500">
+          Completadas
+        </p>
+
+        <p class="mt-2 text-4xl font-bold text-blue-700">
+          5
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="rounded-3xl border border-gray-200 bg-white shadow-sm">
+
+      <!-- HEADER -->
+      <div class="border-b border-gray-200 px-6 py-5">
+
+        <h2 class="text-2xl font-bold text-gray-900">
+          Historial
+        </h2>
+
+      </div>
+
+      <!-- CONTENT -->
+      <div class="overflow-x-auto">
+
+        <table class="min-w-full">
+
+          <!-- TABLE HEADER -->
+          <thead class="border-b border-gray-200 bg-gray-50">
+
+            <tr>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Fecha
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Hora
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Licencia
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Instructor
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Precio
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Estado
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <!-- TABLE BODY -->
+          <tbody class="divide-y divide-gray-200 bg-white">
+
+            <!-- ROW -->
+            <tr>
+
+              <td class="px-6 py-4 font-medium text-gray-900">
+                16 May 2026
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                09:00
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                A-I
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                Carlos Mendoza
+              </td>
+
+              <td class="px-6 py-4 font-semibold text-gray-900">
+                S/ 380.00
+              </td>
+
+              <td class="px-6 py-4">
+
+                <span
+                  class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+
+                  Confirmada
+
+                </span>
+
+              </td>
+
+            </tr>
+
+            <!-- ROW -->
+            <tr>
+
+              <td class="px-6 py-4 font-medium text-gray-900">
+                12 May 2026
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                14:30
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                A-IIa
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                Luis Ramírez
+              </td>
+
+              <td class="px-6 py-4 font-semibold text-gray-900">
+                S/ 620.00
+              </td>
+
+              <td class="px-6 py-4">
+
+                <span
+                  class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
+
+                  Pendiente
+
+                </span>
+
+              </td>
+
+            </tr>
+
+            <!-- ROW -->
+            <tr>
+
+              <td class="px-6 py-4 font-medium text-gray-900">
+                05 May 2026
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                11:00
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                A-I
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                Ana Torres
+              </td>
+
+              <td class="px-6 py-4 font-semibold text-gray-900">
+                S/ 450.00
+              </td>
+
+              <td class="px-6 py-4">
+
+                <span
+                  class="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+
+                  Completada
+
+                </span>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- LOAD COMPONENTS -->
+  <script>
+
+    async function loadComponents() {
+
+      // HEADER
+      const header = await fetch("/headerlogueado.html");
+      const headerData = await header.text();
+
+      document.getElementById("headerlogueado").innerHTML = headerData;
+
+      // FOOTER
+      const footer = await fetch("/components/SiteFooter.html");
+      const footerData = await footer.text();
+
+      document.getElementById("footer").innerHTML = footerData;
+
+      // ICONS
+      lucide.createIcons();
+    }
+
+    loadComponents();
+
+  </script>
+
+</body>
+
+</html>

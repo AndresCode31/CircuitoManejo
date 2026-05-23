@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Mis clases — DrivePro</title>
+
+  <!-- TAILWIND -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- LUCIDE -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="flex min-h-screen flex-col bg-gray-100">
+
+  <!-- HEADER -->
+  <div id="headerlogueado"></div>
+
+  <!-- MAIN -->
+  <main class="container mx-auto flex-1 px-4 py-10">
+
+    <!-- WELCOME -->
+    <div
+      class="mb-6 rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50 via-white to-white shadow-sm">
+
+      <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-5">
+
+        <div class="flex items-center gap-4">
+
+          <!-- ICON -->
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+
+            <i data-lucide="graduation-cap" class="h-6 w-6"></i>
+
+          </div>
+
+          <!-- TEXT -->
+          <div>
+
+            <p class="text-sm text-gray-500">
+              Bienvenido de nuevo
+            </p>
+
+            <p class="text-xl font-bold capitalize tracking-tight text-gray-900">
+              Carlos Mendoza
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- BADGE -->
+        <span
+          class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+
+          Instructor
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- TITLE -->
+    <div class="mb-8">
+
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900">
+        Mis clases asignadas
+      </h1>
+
+      <p class="mt-1 text-gray-500">
+        Reservas que han hecho contigo. Contacta al estudiante si necesitas
+        coordinar detalles.
+      </p>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+      <!-- CARD -->
+      <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <p class="text-sm font-medium text-gray-500">
+          Total clases
+        </p>
+
+        <p class="mt-2 text-3xl font-bold text-gray-900">
+          12
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <p class="text-sm font-medium text-gray-500">
+          Próximas
+        </p>
+
+        <p class="mt-2 text-3xl font-bold text-blue-700">
+          5
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <p class="text-sm font-medium text-gray-500">
+          Confirmadas
+        </p>
+
+        <p class="mt-2 text-3xl font-bold text-green-600">
+          8
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <p class="text-sm font-medium text-gray-500">
+          Completadas
+        </p>
+
+        <p class="mt-2 text-3xl font-bold text-yellow-600">
+          4
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="rounded-3xl border border-gray-200 bg-white shadow-sm">
+
+      <!-- HEADER -->
+      <div class="border-b border-gray-200 px-6 py-5">
+
+        <h2 class="text-2xl font-bold text-gray-900">
+          Reservas
+        </h2>
+
+      </div>
+
+      <!-- TABLE -->
+      <div class="overflow-x-auto">
+
+        <table class="min-w-full">
+
+          <!-- HEADER -->
+          <thead class="bg-gray-50">
+
+            <tr>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Fecha
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Hora
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Licencia
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Estudiante
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                DNI
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Contacto
+              </th>
+
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                Estado
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <!-- BODY -->
+          <tbody class="divide-y divide-gray-200 bg-white">
+
+            <!-- ROW -->
+            <tr>
+
+              <td class="px-6 py-4 font-medium text-gray-900">
+                20 May 2026
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                10:00
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                A-I
+              </td>
+
+              <td class="px-6 py-4 capitalize text-gray-900">
+                José Pérez
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                74589632
+              </td>
+
+              <td class="px-6 py-4">
+
+                <div class="flex flex-col gap-1 text-xs">
+
+                  <a
+                    href="tel:999888111"
+                    class="flex items-center gap-1 text-gray-500 transition hover:text-blue-700">
+
+                    <i data-lucide="phone" class="h-3 w-3"></i>
+
+                    999888111
+
+                  </a>
+
+                  <a
+                    href="mailto:jose@correo.com"
+                    class="flex items-center gap-1 text-gray-500 transition hover:text-blue-700">
+
+                    <i data-lucide="mail" class="h-3 w-3"></i>
+
+                    jose@correo.com
+
+                  </a>
+
+                </div>
+
+              </td>
+
+              <td class="px-6 py-4">
+
+                <span
+                  class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+
+                  Confirmada
+
+                </span>
+
+              </td>
+
+            </tr>
+
+            <!-- ROW -->
+            <tr>
+
+              <td class="px-6 py-4 font-medium text-gray-900">
+                22 May 2026
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                15:00
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                A-IIa
+              </td>
+
+              <td class="px-6 py-4 capitalize text-gray-900">
+                María López
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                70124589
+              </td>
+
+              <td class="px-6 py-4">
+
+                <div class="flex flex-col gap-1 text-xs">
+
+                  <a
+                    href="tel:987456321"
+                    class="flex items-center gap-1 text-gray-500 transition hover:text-blue-700">
+
+                    <i data-lucide="phone" class="h-3 w-3"></i>
+
+                    987456321
+
+                  </a>
+
+                  <a
+                    href="mailto:maria@correo.com"
+                    class="flex items-center gap-1 text-gray-500 transition hover:text-blue-700">
+
+                    <i data-lucide="mail" class="h-3 w-3"></i>
+
+                    maria@correo.com
+
+                  </a>
+
+                </div>
+
+              </td>
+
+              <td class="px-6 py-4">
+
+                <span
+                  class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
+
+                  Pendiente
+
+                </span>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- SCRIPTS -->
+  <script>
+
+    async function loadComponents() {
+
+    // HEADER
+      const header = await fetch("/headerlogueado.html");
+      const headerData = await header.text();
+
+      document.getElementById("headerlogueado").innerHTML = headerData;
+
+      // FOOTER
+      const footer = await fetch("/components/SiteFooter.html");
+      const footerData = await footer.text();
+
+      document.getElementById("footer").innerHTML =
+        footerData;
+
+      // ICONS
+      lucide.createIcons();
+    }
+
+    loadComponents();
+
+  </script>
+
+</body>
+
+</html>

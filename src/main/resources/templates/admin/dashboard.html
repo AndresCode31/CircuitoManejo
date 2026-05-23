@@ -1,0 +1,555 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Panel administrativo — DrivePro</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-100 flex min-h-screen flex-col">
+
+  <!-- HEADER -->
+  <div id="headerlogueado"></div>
+
+  <!-- MAIN -->
+  <main class="container mx-auto flex-1 px-6 py-10">
+
+
+    <!-- WELCOME CARD -->
+    <div class="mb-6 rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50 via-white to-white shadow-sm">
+
+      <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-5">
+
+        <!-- LEFT -->
+        <div class="flex items-center gap-4">
+
+          <!-- ICON -->
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+
+            <i data-lucide="user" class="h-6 w-6"></i>
+
+          </div>
+
+          <!-- TEXT -->
+          <div>
+
+            <p class="text-sm text-gray-500">
+              Bienvenido de nuevo
+            </p>
+
+            <p class="text-xl font-bold tracking-tight text-gray-900 capitalize">
+              Administrador
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- BADGE -->
+        <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+
+          Administrador
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- TITLE -->
+    <div class="mb-8">
+
+      <h1 class="text-4xl font-bold text-gray-900">
+        Panel administrativo
+      </h1>
+
+      <p class="mt-2 text-gray-600">
+        Gestiona instructores y supervisa las reservas de la escuela.
+      </p>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="mb-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+      <!-- CARD -->
+      <div class="rounded-2xl bg-white p-6 shadow-sm border border-gray-200">
+
+        <div class="flex items-center justify-between">
+
+          <p class="text-sm font-medium text-gray-500">
+            Instructores
+          </p>
+
+          <i data-lucide="users" class="h-5 w-5 text-gray-400"></i>
+
+        </div>
+
+        <p class="mt-3 text-4xl font-bold text-gray-900">
+          8 / 10
+        </p>
+
+        <p class="mt-1 text-xs text-gray-500">
+          activos del total
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-2xl bg-white p-6 shadow-sm border border-gray-200">
+
+        <div class="flex items-center justify-between">
+
+          <p class="text-sm font-medium text-gray-500">
+            Reservas totales
+          </p>
+
+          <i data-lucide="calendar" class="h-5 w-5 text-gray-400"></i>
+
+        </div>
+
+        <p class="mt-3 text-4xl font-bold text-gray-900">
+          125
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-2xl bg-white p-6 shadow-sm border border-gray-200">
+
+        <div class="flex items-center justify-between">
+
+          <p class="text-sm font-medium text-gray-500">
+            Confirmadas
+          </p>
+
+          <i data-lucide="trending-up" class="h-5 w-5 text-gray-400"></i>
+
+        </div>
+
+        <p class="mt-3 text-4xl font-bold text-green-600">
+          98
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="rounded-2xl bg-white p-6 shadow-sm border border-gray-200">
+
+        <div class="flex items-center justify-between">
+
+          <p class="text-sm font-medium text-gray-500">
+            Ingresos
+          </p>
+
+          <i data-lucide="dollar-sign" class="h-5 w-5 text-gray-400"></i>
+
+        </div>
+
+        <p class="mt-3 text-4xl font-bold text-blue-700">
+          S/ 12,540
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- TABS -->
+    <div class="rounded-3xl bg-white border border-gray-200 shadow-sm overflow-hidden">
+
+      <!-- TAB BUTTONS -->
+      <div class="flex flex-wrap border-b border-gray-200 bg-gray-50">
+
+        <button onclick="showTab('instructores')" id="btn-instructores"
+          class="tab-btn bg-blue-700 px-6 py-4 text-sm font-semibold text-white">
+
+          Instructores
+
+        </button>
+
+        <button onclick="showTab('reservas')" id="btn-reservas"
+          class="tab-btn px-6 py-4 text-sm font-semibold text-gray-600 hover:bg-gray-100">
+
+          Reservas
+
+        </button>
+
+        <button onclick="showTab('pagos')" id="btn-pagos"
+          class="tab-btn px-6 py-4 text-sm font-semibold text-gray-600 hover:bg-gray-100">
+
+          Pagos
+
+        </button>
+
+      </div>
+
+      <!-- TAB CONTENT -->
+      <div class="p-8">
+
+        <!-- INSTRUCTORES -->
+        <!-- INSTRUCTORES -->
+        <div id="tab-instructores" class="tab-content">
+
+          <!-- AQUÍ SE CARGA InstructorsModule.html -->
+          <div id="instructores-container"></div>
+
+        </div>
+
+        <!-- RESERVAS -->
+        <div id="tab-reservas" class="tab-content hidden">
+
+          <!-- AQUÍ SE CARGA BookingsModule.html -->
+          <div id="reservas-container"></div>
+
+        </div>
+
+        <!-- PAGOS -->
+        <div id="tab-pagos" class="tab-content hidden">
+
+          <!-- AQUÍ SE CARGA PaymentsModule.html -->
+          <div id="payments-container"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- SCRIPTS -->
+  <script>
+
+    // TABS
+    function showTab(tabName) {
+
+      // CONTENT
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.add('hidden');
+      });
+
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      // BUTTONS
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+
+        btn.classList.remove(
+          'bg-blue-700',
+          'text-white'
+        );
+
+        btn.classList.add(
+          'text-gray-600'
+        );
+      });
+
+      // ACTIVE BUTTON
+      const activeBtn = document.getElementById('btn-' + tabName);
+
+      activeBtn.classList.add(
+        'bg-blue-700',
+        'text-white'
+      );
+
+      activeBtn.classList.remove(
+        'text-gray-600'
+      );
+    }
+
+    // LOAD COMPONENTS
+    async function loadComponents() {
+
+     // HEADER
+      const header = await fetch("/headerlogueado.html");
+      const headerData = await header.text();
+
+      document.getElementById("headerlogueado").innerHTML = headerData;
+
+      // FOOTER
+      const footer = await fetch("/components/SiteFooter.html");
+      const footerData = await footer.text();
+
+      document.getElementById("footer").innerHTML = footerData;
+
+      // INSTRUCTORES
+      const instructores = await fetch("/components/admin/InstructorsModule.html");
+      const instructoresData = await instructores.text();
+
+      document.getElementById("instructores-container").innerHTML =
+        instructoresData;
+
+      // RESERVAS
+      const reservas = await fetch("/components/admin/BookingsModule.html");
+      const reservasData = await reservas.text();
+
+      document.getElementById("reservas-container").innerHTML =
+        reservasData;
+
+      // PAGOS
+      const payments = await fetch("/components/admin/PaymentsModule.html");
+      const paymentsData = await payments.text();
+
+      document.getElementById("payments-container").innerHTML =
+        paymentsData;
+
+      // ICONOS
+      lucide.createIcons();
+      initInstructorsModule();
+    }
+
+    function initInstructorsModule() {
+      const form = document.getElementById('create-profesor-form');
+      if (!form) {
+        return;
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        await submitCreateProfesor();
+      });
+
+      loadProfesores();
+    }
+
+    async function loadProfesores() {
+      const response = await fetch('/api/admin/profesores');
+      if (!response.ok) {
+        return;
+      }
+      const profesores = await response.json();
+      renderProfesoresList(profesores);
+    }
+
+    function renderProfesoresList(profesores) {
+      const tableBody = document.getElementById('profesores-list');
+      const emptyState = document.getElementById('profesores-empty');
+      if (!tableBody || !emptyState) {
+        return;
+      }
+
+      tableBody.innerHTML = '';
+
+      if (!profesores || profesores.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      profesores.forEach(profesor => {
+        const row = document.createElement('tr');
+        row.className = 'bg-white';
+        row.innerHTML = `
+          <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-600">${profesor.nombre || ''} ${profesor.apellido || ''}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-600">${profesor.email || ''}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-600">${profesor.phone || ''}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-600">${profesor.documentType || ''} ${profesor.documentNumber || ''}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-600">${profesor.dateOfBirth || ''}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function validateProfesorForm() {
+      const email = document.getElementById('profesor-email');
+      const nombre = document.getElementById('profesor-nombre');
+      const apellido = document.getElementById('profesor-apellido');
+      const password = document.getElementById('profesor-password');
+      const phone = document.getElementById('profesor-phone');
+      const documentType = document.getElementById('profesor-document-type');
+      const documentNumber = document.getElementById('profesor-document-number');
+      const dateOfBirth = document.getElementById('profesor-date-of-birth');
+      const messageContainer = document.getElementById('profesor-form-message');
+
+      if (!email.value || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
+        messageContainer.textContent = 'Ingresa un correo válido.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        email.focus();
+        return false;
+      }
+      if (!nombre.value.trim()) {
+        messageContainer.textContent = 'El nombre es obligatorio.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        nombre.focus();
+        return false;
+      }
+      if (!apellido.value.trim()) {
+        messageContainer.textContent = 'El apellido es obligatorio.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        apellido.focus();
+        return false;
+      }
+      if (!password.value || password.value.length < 8) {
+        messageContainer.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        password.focus();
+        return false;
+      }
+      if (!phone.value || !/^[0-9]{7,15}$/.test(phone.value)) {
+        messageContainer.textContent = 'El teléfono debe tener entre 7 y 15 dígitos.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        phone.focus();
+        return false;
+      }
+      if (!documentType.value) {
+        messageContainer.textContent = 'Selecciona el tipo de documento.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        documentType.focus();
+        return false;
+      }
+      if (!documentNumber.value || !/^[0-9]{6,8}$/.test(documentNumber.value)) {
+        messageContainer.textContent = 'El número de documento debe tener entre 6 y 8 dígitos.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        documentNumber.focus();
+        return false;
+      }
+      if (documentType.value.toUpperCase() === 'DNI' && !/^[0-9]{8}$/.test(documentNumber.value)) {
+        messageContainer.textContent = 'DNI debe tener exactamente 8 dígitos.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        documentNumber.focus();
+        return false;
+      }
+      if (!dateOfBirth.value) {
+        messageContainer.textContent = 'La fecha de nacimiento es obligatoria.';
+        messageContainer.className = 'mt-3 text-sm text-red-600';
+        dateOfBirth.focus();
+        return false;
+      }
+      messageContainer.textContent = '';
+      return true;
+    }
+
+    async function submitCreateProfesor() {
+      const messageContainer = document.getElementById('profesor-form-message');
+      if (messageContainer) {
+        messageContainer.textContent = '';
+        messageContainer.className = 'mt-3 text-sm';
+      }
+
+      if (!validateProfesorForm()) {
+        return;
+      }
+
+      const data = {
+        email: document.getElementById('profesor-email')?.value,
+        nombre: document.getElementById('profesor-nombre')?.value,
+        apellido: document.getElementById('profesor-apellido')?.value,
+        password: document.getElementById('profesor-password')?.value,
+        address: document.getElementById('profesor-address')?.value,
+        phone: document.getElementById('profesor-phone')?.value,
+        documentType: document.getElementById('profesor-document-type')?.value,
+        documentNumber: document.getElementById('profesor-document-number')?.value,
+        dateOfBirth: document.getElementById('profesor-date-of-birth')?.value,
+      };
+
+      const response = await fetch('/api/admin/profesores', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        if (messageContainer) {
+          messageContainer.textContent = 'Profesor creado correctamente.';
+          messageContainer.classList.add('text-green-600');
+        }
+        document.getElementById('create-profesor-form').reset();
+        loadProfesores();
+      } else {
+        const errorText = await response.text();
+        if (messageContainer) {
+          messageContainer.textContent = 'No se pudo crear el profesor. ' + (errorText || 'Intenta nuevamente.');
+          messageContainer.classList.add('text-red-600');
+        }
+      }
+    }
+
+    loadComponents();
+
+  </script>
+
+  <script>
+
+    // MODAL
+    function openInstructorModal() {
+
+      document.getElementById("InstructorsModule").classList.remove("hidden");
+
+      document.getElementById("InstructorsModule").classList.add("flex");
+    }
+
+    function closeInstructorModal() {
+
+      document.getElementById("InstructorsModule").classList.add("hidden");
+
+      document.getElementById("InstructorsModule").classList.remove("flex");
+    }
+
+    // STATUS
+    function toggleInstructorStatus(element) {
+
+      const container = element.closest("td");
+
+      const badge = container.querySelector(".statusBadge");
+
+      const row = element.closest("tr");
+
+      if (element.checked) {
+
+        badge.innerText = "Activo";
+
+        badge.classList.remove(
+          "bg-gray-200",
+          "text-gray-600"
+        );
+
+        badge.classList.add(
+          "bg-green-100",
+          "text-green-700"
+        );
+
+        row.classList.remove("opacity-70");
+
+      } else {
+
+        badge.innerText = "Inactivo";
+
+        badge.classList.remove(
+          "bg-green-100",
+          "text-green-700"
+        );
+
+        badge.classList.add(
+          "bg-gray-200",
+          "text-gray-600"
+        );
+
+        row.classList.add("opacity-70");
+      }
+    }
+
+    // ICONOS
+    lucide.createIcons();
+
+  </script>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro - DrivePro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-gray-100 flex flex-col">
+
+  <div id="header"></div>
+
+  <main class="flex flex-1 items-center justify-center px-4 py-12">
+    <div class="w-full max-w-3xl">
+      <div class="rounded-3xl border border-gray-200 bg-white p-8 shadow-xl">
+
+        <div class="mb-8 flex flex-col items-center text-center">
+          <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-700 shadow-lg">
+            <i data-lucide="shield-check" class="h-6 w-6 text-white"></i>
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900">Registro a DrivePro</h1>
+          <p class="mt-2 text-sm text-gray-500">Crea tu cuenta y comienza a reservar clases.</p>
+        </div>
+
+        <form th:action="@{/sign-up}" method="post" th:object="${signupRequest}" class="grid gap-4" novalidate onsubmit="return validateSignupForm()">
+          <div id="signup-error-message" th:if="${error}" class="rounded-xl bg-red-50 p-4 text-sm text-red-700">[[${error}]]</div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="nombre" class="mb-2 block text-sm font-semibold text-gray-700">Nombre</label>
+              <input type="text" id="nombre" th:field="*{nombre}" class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" required />
+            </div>
+            <div>
+              <label for="apellido" class="mb-2 block text-sm font-semibold text-gray-700">Apellido</label>
+              <input type="text" id="apellido" th:field="*{apellido}" class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="email" class="mb-2 block text-sm font-semibold text-gray-700">Correo electrónico</label>
+            <input type="email" id="email" th:field="*{email}" class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" required />
+            <p class="mt-2 text-xs text-gray-500">Ingresa un correo válido.</p>
+          </div>
+
+          <div>
+            <label for="password" class="mb-2 block text-sm font-semibold text-gray-700">Contraseña</label>
+            <input type="password" id="password" th:field="*{password}" minlength="8" class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" required />
+            <p class="mt-2 text-xs text-gray-500">Mínimo 8 caracteres.</p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="documentType" class="mb-2 block text-sm font-semibold text-gray-700">Tipo de documento</label>
+              <select id="documentType" th:field="*{documentType}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" required>
+                <option value="">Selecciona...</option>
+                <option value="DNI">DNI</option>
+                <option value="CE">CE</option>
+                <option value="Pasaporte">Pasaporte</option>
+              </select>
+            </div>
+            <div>
+              <label for="documentNumber" class="mb-2 block text-sm font-semibold text-gray-700">Número de documento</label>
+              <input type="text" id="documentNumber" th:field="*{documentNumber}" maxlength="8" pattern="[0-9]{6,8}" class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" required />
+            <p class="mt-2 text-xs text-gray-500">DNI: hasta 8 dígitos. Otros documentos también son válidos.</p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="dateOfBirth" class="mb-2 block text-sm font-semibold text-gray-700">Fecha de nacimiento</label>
+              <input type="date" id="dateOfBirth" th:field="*{dateOfBirth}" class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" required />
+            </div>
+            <div>
+                <label for="phone" class="mb-2 block text-sm font-semibold text-gray-700">Teléfono</label>
+                <input type="text" id="phone" th:field="*{phone}" pattern="[0-9]{7,15}" class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" required />
+              <p class="mt-2 text-xs text-gray-500">Solo números, entre 7 y 15 dígitos.</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="address" class="mb-2 block text-sm font-semibold text-gray-700">Dirección</label>
+            <input type="text" id="address" th:field="*{address}" class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100" />
+          </div>
+
+          <button type="submit" class="w-full rounded-xl bg-blue-700 px-4 py-3 text-lg font-semibold text-white shadow-lg transition hover:bg-blue-800">Registrarse</button>
+        </form>
+
+        <div class="mt-6 rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-4 text-center text-sm text-gray-600">
+          <p class="font-semibold text-gray-900">¿Ya tienes una cuenta?</p>
+          <a th:href="@{/login}" class="mt-2 inline-block font-semibold text-blue-700 hover:underline">Volver al login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    async function loadComponents() {
+      const header = await fetch("/components/SiteHeader.html");
+      const headerData = await header.text();
+      document.getElementById("header").innerHTML = headerData;
+
+      const footer = await fetch("/components/SiteFooter.html");
+      const footerData = await footer.text();
+      document.getElementById("footer").innerHTML = footerData;
+
+      lucide.createIcons();
+    }
+    loadComponents();
+  </script>
+
+  <script>
+    lucide.createIcons();
+
+    function validateSignupForm() {
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const documentType = document.getElementById('documentType');
+      const documentNumber = document.getElementById('documentNumber');
+      const phone = document.getElementById('phone');
+      const dateOfBirth = document.getElementById('dateOfBirth');
+      const message = document.getElementById('signup-error-message');
+
+      if (!email.value || !email.checkValidity()) {
+        message.textContent = 'Por favor, ingresa un correo válido.';
+        message.className = 'rounded-xl bg-red-50 p-4 text-sm text-red-700';
+        email.focus();
+        return false;
+      }
+      if (!password.value || password.value.length < 8) {
+        message.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+        message.className = 'rounded-xl bg-red-50 p-4 text-sm text-red-700';
+        password.focus();
+        return false;
+      }
+      if (!documentType.value) {
+        message.textContent = 'Selecciona un tipo de documento.';
+        message.className = 'rounded-xl bg-red-50 p-4 text-sm text-red-700';
+        documentType.focus();
+        return false;
+      }
+      if (!documentNumber.value || !/^[0-9]{6,8}$/.test(documentNumber.value)) {
+        message.textContent = 'El número de documento debe tener entre 6 y 8 dígitos.';
+        message.className = 'rounded-xl bg-red-50 p-4 text-sm text-red-700';
+        documentNumber.focus();
+        return false;
+      }
+      if (!phone.value || !/^[0-9]{7,15}$/.test(phone.value)) {
+        message.textContent = 'El teléfono debe tener entre 7 y 15 dígitos.';
+        message.className = 'rounded-xl bg-red-50 p-4 text-sm text-red-700';
+        phone.focus();
+        return false;
+      }
+      if (!dateOfBirth.value) {
+        message.textContent = 'La fecha de nacimiento es obligatoria.';
+        message.className = 'rounded-xl bg-red-50 p-4 text-sm text-red-700';
+        dateOfBirth.focus();
+        return false;
+      }
+      if (message) {
+        message.textContent = '';
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>

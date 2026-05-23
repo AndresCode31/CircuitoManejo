@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Paquete - DrivePro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- HEADER -->
+    <div id="header-container"></div>
+
+    <!-- MAIN -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- BREADCRUMB -->
+        <div class="mb-8 text-gray-600">
+            <a href="/" class="hover:text-blue-600 transition">Inicio</a>
+            <span class="mx-2">/</span>
+            <a href="/paquetes" class="hover:text-blue-600 transition">Paquetes</a>
+            <span class="mx-2">/</span>
+            <span class="font-bold text-gray-900" th:text="${paquete.nombre}"></span>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+            
+            <!-- IZQUIERDA - INFORMACIÓN -->
+            <div>
+                <h1 class="text-4xl font-bold text-gray-900 mb-4" th:text="${paquete.nombre}">Paquete Premium</h1>
+                <p class="text-xl text-gray-600 mb-8" th:text="${paquete.descripcion}">Descripción del paquete</p>
+
+                <!-- CARACTERÍSTICAS PRINCIPALES -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Características Incluidas</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 rounded-full p-3 flex-shrink-0">
+                                <i class="fas fa-clock text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900" th:text="${paquete.horas} + ' Horas de Práctica'"></p>
+                                <p class="text-gray-600 text-sm">Clases particulares con instructor dedicado</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 rounded-full p-3 flex-shrink-0">
+                                <i class="fas fa-car text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Vehículos Modernos</p>
+                                <p class="text-gray-600 text-sm">Autos actualizados y bien mantenidos</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 rounded-full p-3 flex-shrink-0">
+                                <i class="fas fa-certificate text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Instructor Certificado</p>
+                                <p class="text-gray-600 text-sm">Profesional autorizado por el MTC</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 rounded-full p-3 flex-shrink-0">
+                                <i class="fas fa-book text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Material Teórico Digital</p>
+                                <p class="text-gray-600 text-sm">Acceso completo a recursos de estudio</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 rounded-full p-3 flex-shrink-0">
+                                <i class="fas fa-calendar-check text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Horarios Flexibles</p>
+                                <p class="text-gray-600 text-sm">Disponibilidad de 7 AM a 8 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BENEFICIOS -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200 p-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">¿Por qué elegir este paquete?</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-600"></i>
+                            Aprenderás a manejar con seguridad
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-600"></i>
+                            Prepárate para el examen del MTC
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-600"></i>
+                            Instructores con experiencia probada
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-600"></i>
+                            Garantía de aprobación
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DERECHA - RESUMEN Y COMPRA -->
+            <div class="sticky top-4">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                    
+                    <!-- ENCABEZADO -->
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-8 text-white">
+                        <h2 class="text-2xl font-bold mb-2">Resumen del Paquete</h2>
+                        <p class="text-blue-100">Detalles y opciones de compra</p>
+                    </div>
+
+                    <!-- CONTENIDO -->
+                    <div class="p-8">
+                        
+                        <!-- PRECIO -->
+                        <div class="mb-8 pb-8 border-b-2 border-gray-200">
+                            <p class="text-gray-600 text-sm uppercase tracking-wide font-bold mb-2">Precio Total</p>
+                            <div class="text-5xl font-bold text-gray-900 mb-2">
+                                S/ <span th:text="${#numbers.formatDecimal(paquete.precio, 1, 2)}">0.00</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Incluye IGV (18%)</p>
+                        </div>
+
+                        <!-- DETALLES -->
+                        <div class="mb-8 space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Horas de práctica</span>
+                                <span class="font-bold text-gray-900" th:text="${paquete.horas} + ' h'"></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Tipo de Licencia</span>
+                                <span class="font-bold text-gray-900">A-I / A-IIa</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Validez</span>
+                                <span class="font-bold text-gray-900">Sin límite</span>
+                            </div>
+                        </div>
+
+                        <!-- GARANTÍA -->
+                        <div class="bg-green-50 border border-green-200 rounded-xl p-4 mb-8 text-center">
+                            <p class="text-green-700 font-bold">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                98% de aprobación a la primera
+                            </p>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="space-y-3">
+                            <a th:href="@{/compras/pago/{id}(id=${paquete.id})}"
+                               class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl transition duration-200 flex items-center justify-center gap-2 text-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                                Comprar Ahora
+                            </a>
+                            <a href="/paquetes"
+                               class="w-full border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-bold py-4 px-6 rounded-xl transition duration-200 flex items-center justify-center gap-2">
+                                <i class="fas fa-arrow-left"></i>
+                                Ver Otros Paquetes
+                            </a>
+                        </div>
+
+                        <!-- INFORMACIÓN DE COMPRA SEGURA -->
+                        <div class="mt-6 text-center text-gray-600 text-sm">
+                            <i class="fas fa-lock text-green-600 mr-2"></i>
+                            Compra 100% segura y encriptada
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PREGUNTAS FRECUENTES -->
+        <div class="bg-white rounded-3xl shadow-lg p-12 mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Preguntas Frecuentes</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-blue-600 text-xl">Q</span>
+                        ¿Cuándo puedo usar mis horas?
+                    </h3>
+                    <p class="text-gray-600">Puedes usar tus horas cuando lo desees. No tienen fecha de vencimiento, así que puedes planificar a tu ritmo.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-blue-600 text-xl">Q</span>
+                        ¿Qué licencia puedo obtener?
+                    </h3>
+                    <p class="text-gray-600">Este paquete es válido para licencias de automóvil categoría A-I (automático) y A-IIa (mecánico).</p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-blue-600 text-xl">Q</span>
+                        ¿Puedo transferir mis horas?
+                    </h3>
+                    <p class="text-gray-600">Las horas son personales y no pueden ser transferidas. Están asociadas a tu cuenta únicamente.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-blue-600 text-xl">Q</span>
+                        ¿Hay garantía de devolución?
+                    </h3>
+                    <p class="text-gray-600">Ofrecemos garantía de satisfacción. Si no estás satisfecho, contacta con nosotros en los primeros 7 días.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALL TO ACTION -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-3xl shadow-lg p-12 text-center text-white">
+            <h2 class="text-4xl font-bold mb-4">¿Listo para comenzar?</h2>
+            <p class="text-xl text-blue-100 mb-8">No esperes más, reserva tu paquete hoy mismo y comienza tu entrenamiento</p>
+            <a th:href="@{/compras/pago/{id}(id=${paquete.id})}"
+               class="inline-block bg-white text-blue-600 font-bold py-4 px-12 rounded-xl hover:bg-gray-100 transition duration-200 text-lg">
+                Comprar Ahora - S/ <span th:text="${#numbers.formatDecimal(paquete.precio, 1, 2)}">0.00</span>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Cargar componente de header
+        fetch('/components/SiteHeader.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header-container').innerHTML = data)
+            .catch(error => console.error('Error loading header:', error));
+    </script>
+</body>
+</html>

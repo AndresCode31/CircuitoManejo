@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación de Pago - DrivePro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div id="header-container"></div>
+
+    <div class="min-h-screen flex items-center justify-center px-4 py-8">
+        <div class="max-w-2xl w-full">
+            <!-- Confirmación Exitosa -->
+            <div class="bg-white rounded-3xl shadow-lg p-8 text-center">
+                <!-- Icono de Éxito -->
+                <div class="mb-6 flex justify-center">
+                    <div class="bg-green-100 rounded-full p-6 w-24 h-24 flex items-center justify-center">
+                        <i class="fas fa-check-circle text-green-600 text-5xl"></i>
+                    </div>
+                </div>
+
+                <!-- Mensaje Principal -->
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">¡Pago Confirmado!</h1>
+                <p class="text-gray-600 text-lg mb-8">Tu compra ha sido procesada exitosamente</p>
+
+                <!-- Detalles de la Compra -->
+                <div class="bg-gray-50 rounded-2xl p-6 mb-8 text-left">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Código de Pago</p>
+                            <p class="text-gray-900 text-lg font-bold" th:text="${compra.paymentCode}">PAGO-XXXXXXXX</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Fecha</p>
+                            <p class="text-gray-900 text-lg font-bold" th:text="${#temporals.format(compra.purchaseDate, 'dd/MM/yyyy')}">01/01/2024</p>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-2">Paquete Adquirido</p>
+                        <p class="text-gray-900 font-bold mb-1" th:text="${paquete.descripcion}">Paquete Bronze - A-I</p>
+                        <p class="text-gray-600 text-sm" th:text="${paquete.horas} + ' horas de práctica'">6 horas de práctica</p>
+                    </div>
+                </div>
+
+                <!-- Resumen de Pago -->
+                <div class="bg-blue-50 rounded-2xl p-6 mb-8 text-left border border-blue-200">
+                    <div class="flex justify-between mb-3">
+                        <span class="text-gray-700">Subtotal</span>
+                        <span class="text-gray-900 font-bold" th:text="'S/. ' + ${#numbers.formatDecimal(paquete.precio, 1, 2)}">S/. 300.00</span>
+                    </div>
+                    <div class="flex justify-between mb-4">
+                        <span class="text-gray-700">IGV (18%)</span>
+                        <span class="text-gray-900 font-bold" th:text="'S/. ' + ${#numbers.formatDecimal(paquete.precio * 0.18, 1, 2)}">S/. 54.00</span>
+                    </div>
+                    <hr class="my-3 border-blue-200">
+                    <div class="flex justify-between">
+                        <span class="text-gray-900 font-bold text-lg">Total Pagado</span>
+                        <span class="text-blue-600 font-bold text-lg" th:text="'S/. ' + ${#numbers.formatDecimal(total, 1, 2)}">S/. 354.00</span>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="space-y-3 mb-6">
+                    <a href="#" th:href="@{/compras/comprobante/{paqueteId}(paqueteId=${paquete.id}, paymentCode=${compra.paymentCode})}"
+                       class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition duration-200 flex items-center justify-center gap-2">
+                        <i class="fas fa-download"></i> Descargar Comprobante
+                    </a>
+                    <a href="/" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition duration-200 flex items-center justify-center gap-2">
+                        <i class="fas fa-home"></i> Volver al Inicio
+                    </a>
+                    <a href="/alumno/mis-compras" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition duration-200 flex items-center justify-center gap-2">
+                        <i class="fas fa-history"></i> Ver Mis Compras
+                    </a>
+                </div>
+
+                <!-- Información Adicional -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-left">
+                    <p class="text-sm text-gray-700">
+                        <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                        <strong>Próximo paso:</strong> Tus horas de práctica ya están disponibles en tu cuenta. 
+                        Puedes comenzar a reservar clases ahora.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comprobante Visual -->
+            <div class="mt-8 bg-white rounded-3xl shadow-lg p-8 text-center">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Resumen de tu Transacción</h2>
+                
+                <div class="border-2 border-dashed border-gray-300 rounded-2xl p-6 text-left bg-gray-50">
+                    <div class="mb-4">
+                        <p class="text-gray-600 text-xs uppercase tracking-wider font-bold">Empresa</p>
+                        <p class="text-gray-900 font-bold">DrivePro - Escuela de Manejo</p>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="mb-4">
+                        <p class="text-gray-600 text-xs uppercase tracking-wider font-bold">Cliente</p>
+                        <p class="text-gray-900 font-bold" th:text="${compra.user.nombre} + ' ' + ${compra.user.apellido}">Cliente Nombre</p>
+                        <p class="text-gray-600 text-sm" th:text="${compra.user.email}">cliente@email.com</p>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-gray-600 text-xs uppercase tracking-wider font-bold">Código de Pago</p>
+                            <p class="text-gray-900 font-bold text-lg" th:text="${compra.paymentCode}">PAGO-XXXXXXXX</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-xs uppercase tracking-wider font-bold">Estado</p>
+                            <p class="text-green-600 font-bold text-lg">Completado</p>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <p class="text-gray-600 text-xs uppercase tracking-wider font-bold mb-2">Cantidad de Horas</p>
+                        <p class="text-5xl font-bold text-blue-600" th:text="${paquete.horas}">6</p>
+                        <p class="text-gray-600 text-sm mt-1">horas de práctica incluidas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cargar componente de header
+        fetch('/components/SiteHeader.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header-container').innerHTML = data)
+            .catch(error => console.error('Error loading header:', error));
+    </script>
+</body>
+</html>
